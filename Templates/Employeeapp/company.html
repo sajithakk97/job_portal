@@ -1,0 +1,87 @@
+{% extends 'employeeapp/employer_dashboard.html' %}
+{% block content %}
+{% if employer %}
+<div class="card shadow-sm mb-5 border-0 mx-auto" style="max-width: 900px;">
+  
+  <!-- Card Header -->
+  <div class="card-header bg-white border-0 d-flex flex-column flex-md-row justify-content-between align-items-center text-center text-md-start">
+      <h4 class="mb-2 mb-md-0 text-primary fw-bold">Employer Profile</h4>
+      {% if employer.logo %}
+      <img src="{{ employer.logo.url }}" alt="Company Logo"
+           class="img-fluid rounded-circle shadow-sm"
+           style="max-height: 100px; max-width: 100px;">
+      {% endif %}
+  </div>
+
+  <!-- Card Body -->
+  <div class="card-body text-center text-md-start">
+
+    <!-- Row 1: Company Name & Industry -->
+    <div class="row mb-3">
+        <div class="col-md-6 mb-3 mb-md-0">
+            <h6 class="fw-bold text-secondary mb-1">Company Name</h6>
+            <p class="mb-0 fs-6">{{ employer.company_name }}</p>
+        </div>
+        <div class="col-md-6">
+            <h6 class="fw-bold text-secondary mb-1">Industry</h6>
+            <p class="mb-0 fs-6">{{ employer.industry }}</p>
+        </div>
+    </div>
+
+    <!-- Row 2: Website & Location -->
+    <div class="row mb-3">
+        <div class="col-md-6 mb-3 mb-md-0">
+            <h6 class="fw-bold text-secondary mb-1">Website</h6>
+            {% if employer.website %}
+            <a href="{{ employer.website }}" target="_blank" class="text-decoration-none fs-6">{{ employer.website }}</a>
+            {% else %}
+            <p class="mb-0 fs-6 text-muted">N/A</p>
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h6 class="fw-bold text-secondary mb-1">Location</h6>
+            <p class="mb-0 fs-6">{{ employer.location|default:"N/A" }}</p>
+        </div>
+    </div>
+
+    <!-- Row 3: Phone & Status -->
+    <div class="row mb-3">
+        <div class="col-md-6 mb-3 mb-md-0">
+            <h6 class="fw-bold text-secondary mb-1">Phone</h6>
+            <p class="mb-0 fs-6">{{ employer.phone_number|default:"N/A" }}</p>
+        </div>
+        <div class="col-md-6">
+            <h6 class="fw-bold text-secondary mb-1">Status</h6>
+            {% if employer.approved == 'accepted' %}
+            <span class="badge bg-success fs-6">Approved</span>
+            {% elif employer.approved == 'pending' %}
+            <span class="badge bg-warning text-dark fs-6">Pending</span>
+            {% else %}
+            <span class="badge bg-danger fs-6">Rejected</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Row 4: Company Description -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <h6 class="fw-bold text-secondary mb-1">Company Description</h6>
+            <p class="text-muted fs-6">{{ employer.company_description|default:"No description available." }}</p>
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="d-flex flex-column flex-md-row justify-content-center justify-content-md-end gap-2">
+        <a href="{% url 'edit_profile' %}" class="btn btn-outline-primary shadow-sm">Edit Profile</a>
+        <a href="{% url 'post_job' %}" class="btn btn-primary shadow-sm">+ Post Job</a>
+    </div>
+
+  </div>
+</div>
+
+{% else %}
+<div class="alert alert-warning shadow-sm text-center mx-auto" style="max-width: 600px;">
+    No employer data available. Please complete your profile.
+</div>
+{% endif %}
+{% endblock content %}

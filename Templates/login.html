@@ -1,0 +1,7 @@
+<form action="{% url 'login' %}" method="post">
+    {% csrf_token %}
+    <input type="text" placeholder="username" name="username">
+    <input type="password" name="password">
+    <button>Login</button>
+    <p><a href="{% url 'register' %}">not registered yet</a></p>
+</form>

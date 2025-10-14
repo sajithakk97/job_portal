@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="text-center mb-4">✏️ Edit Profile</h2>
+
+    <form method="post" action="{% url 'edit_profile' %}" enctype="multipart/form-data" class="card shadow-sm p-4">
+        {% csrf_token %}
+
+        {% if user %}
+        <!-- General User Info -->
+        <h4 class="mb-3">General Information</h4>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">First Name</label>
+                <input type="text" name="first_name" class="form-control"
+                       placeholder="First name" value="{{ user.first_name }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Last Name</label>
+                <input type="text" name="last_name" class="form-control"
+                       placeholder="Last name" value="{{ user.last_name }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Username</label>
+                <input type="text" name="user_name" class="form-control"
+                       placeholder="Username" value="{{ user.username }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control"
+                       placeholder="Email" value="{{ user.email }}">
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <!-- Seeker Profile -->
+        {% if user.role == 'seeker' %}
+            {% if data %}
+            <h4 class="mb-3">Job Seeker Profile</h4>
+            <div class="mb-3">
+                <label class="form-label">Profile Image</label>
+                <input type="file" name="profile_image" accept="image/*" class="form-control">
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Education</label>
+                    <input type="text" name="education" class="form-control"
+                           placeholder="Education" value="{{ data.education }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Experience (Years)</label>
+                    <input type="number" name="experience" class="form-control"
+                           placeholder="Experience in years" value="{{ data.experience }}">
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label">Skills</label>
+                    <textarea name="skills" class="form-control" rows="3"
+                              placeholder="Skills (comma separated)">{{ data.skills }}</textarea>
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label">Location</label>
+                    <input type="text" name="location" class="form-control"
+                           placeholder="Location" value="{{ data.location }}">
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label">Resume</label>
+                    <input type="file" name="resume" accept=".pdf,.doc,.docx" class="form-control">
+                </div>
+            </div>
+            {% else %}
+                <div class="alert alert-warning mt-3">No seeker data available.</div>
+            {% endif %}
+
+        <!-- Employer Profile -->
+        {% elif user.role == 'employer' %}
+            {% if data %}
+            <h4 class="mb-3">Employer Profile</h4>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Company Name</label>
+                    <input type="text" name="company_name" class="form-control"
+                        placeholder="Company name" value="{{ data.company_name }}">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Industry</label>
+                    <input type="text" name="industry" class="form-control"
+                        placeholder="Industry" value="{{ data.industry }}">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Website</label>
+                    <input type="url" name="website" class="form-control"
+                        placeholder="Website" value="{{ data.website }}">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Location</label>
+                    <input type="text" name="location" class="form-control"
+                        placeholder="Location" value="{{ data.location }}">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" name="phone_number" class="form-control"
+                        placeholder="e.g. +971500123456" value="{{ data.phone_number }}">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Company Logo</label>
+                    <input type="file" name="logo" class="form-control">
+                    {% if data.logo %}
+                        <div class="mt-2">
+                            <img src="{{ data.logo.url }}" alt="Company Logo"
+                                class="img-thumbnail" style="max-height: 100px;">
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="col-md-12">
+                    <label class="form-label">Company Description</label>
+                    <textarea name="company_description" class="form-control" rows="3"
+                            placeholder="Company description">{{ data.company_description }}</textarea>
+                </div>
+            </div>
+
+            {% else %}
+                <div class="alert alert-warning mt-3">No employer data available.</div>
+            {% endif %}
+        {% endif %}
+
+        {% endif %}
+
+        <!-- Submit Button -->
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary px-4 rounded-pill">💾 Save Changes</button>
+        </div>
+    </form>
+</div>
+{% endblock content %}

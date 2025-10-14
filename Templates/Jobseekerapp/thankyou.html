@@ -1,0 +1,12 @@
+{% extends 'Jobseekerapp/jobs.html' %}
+{% block seekercontent %}
+<div class="container text-center mt-5">
+  <h2>{{ message }}</h2>
+  <p>You applied for <strong>{{ job.title }}</strong> at 
+     <strong>{{ job.employer.company_name }}</strong>.</p>
+
+  <a href="{% url 'search_jobs' %}" class="btn btn-primary mt-3">
+    🔙 Back to Jobs
+  </a>
+</div>
+{% endblock seekercontent %}

@@ -1,0 +1,121 @@
+Analytics Module (Dashboards with Charts/Graphs)
+
+Interactive charts to give insights:
+
+Jobs Analytics
+
+Jobs created per month
+
+Active vs expired jobs
+
+Top industries / categories with most postings
+
+Applications Analytics
+
+Applications per job
+
+Applications trend over time
+
+Status distribution (shortlisted/rejected/hired)
+
+Employer Engagement
+
+Most active employers (by number of postings and hires)
+
+Employer approval rate
+
+Employer response to applications (time to review, accept/reject)
+
+Candidate Insights
+
+Registrations over time
+
+Most common skills
+
+Job seeker activity (applications per candidate, success rate)
+
+Conversion Analytics
+
+Ratio of job seekers → applications → hires
+
+Application-to-hire success rate
+
+🔹 Exporting & Notifications
+
+Export reports in CSV, PDF, Excel
+
+Scheduled reports: send weekly/monthly summaries to admin’s email
+
+Custom date range filter: allow admin to pick start & end date for reports
+
+🔹 Optional Advanced Features
+
+AI-driven Insights
+
+Predict demand for certain job categories
+
+Recommend skills in demand
+
+Heatmaps for locations (if jobs are city-based)
+
+Comparison charts (e.g., jobs vs applications per month)
+
+👉 In short:
+
+Reports = Detailed tables with export options
+
+Analytics = Charts & visual insights
+
+Reports Module (Tabular / Exportable)
+
+These are downloadable and detailed reports:
+
+Job Postings Report
+
+Total number of jobs posted
+
+Breakdown by employer, job type (full-time, part-time, internship, contract)
+
+Status (pending, active, expired)
+
+Posted date range
+
+Applications Report
+
+Total applications received
+
+Applications per job
+
+Candidate details (name, email, skills)
+
+Application status (pending, shortlisted, rejected, hired)
+
+Export as CSV/PDF/Excel
+
+Employers Report
+
+List of registered employers
+
+Company details, approval status
+
+Jobs posted by each employer
+
+Employer activity (last login, last job post)
+
+Job Seekers Report
+
+Number of registered job seekers
+
+Skills distribution
+
+Applications made per seeker
+
+Profile completeness (resume uploaded, profile details filled)
+
+Revenue Report (if you add premium posting/payment system later)
+
+Employer subscriptions
+
+Payment transactions
+
+Earnings by date range

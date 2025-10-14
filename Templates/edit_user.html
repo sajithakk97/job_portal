@@ -1,0 +1,42 @@
+{% extends 'admin.html' %}
+{% load static %}
+{% block maincontent %}
+<form action="{% url 'edit_users' id=user.id %}" method="post" class="container mt-2 p-2 shadow rounded bg-light">
+    {% csrf_token %}
+    {% if user %}
+    
+    <div class="row mb-3">
+        <div class="col-md-6 mb-sm-3">
+            <input type="text" name="first_name" value="{{ user.first_name }}" class="form-control" placeholder="First Name">
+        </div>
+        <div class="col-md-6">
+            <input type="text" name="last_name" value="{{ user.last_name }}" class="form-control" placeholder="Last Name">
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <input type="text" name="username" value="{{ user.username }}" class="form-control" placeholder="Username">
+    </div>
+
+    <div class="mb-3">
+        <input type="email" name="email" value="{{ user.email }}" class="form-control" placeholder="Email">
+    </div>
+
+    <div class="mb-3">
+        <label for="role" class="form-label fw-bold">Role:</label>
+        <select name="role" id="role" class="form-select">
+            <option value="">Select Role</option>
+            <option value="seeker" {% if user.role == 'seeker' %}selected{% endif %}>Job Seeker</option>
+            <option value="employer" {% if user.role == 'employer' %}selected{% endif %}>Employer</option>
+            <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+        </select>
+    </div>
+
+    <div class="d-grid">
+        <button type="submit" class="btn btn-success">Update User</button>
+    </div>
+
+    {% endif %}
+</form>
+{% endblock maincontent %}
+

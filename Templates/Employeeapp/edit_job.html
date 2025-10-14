@@ -1,0 +1,80 @@
+{% extends 'employeeapp/employer_dashboard.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary fw-bold">Edit Job</h2>
+
+    <!-- Display messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} shadow-sm mb-3">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form method="post" action="{% url 'edit_job' job.id %}">
+                {% csrf_token %}
+                <div class="row g-3">
+                    <!-- Job Title -->
+                    <div class="col-md-6">
+                        <label class="form-label">Job Title <span class="text-danger">*</span></label>
+                        <input type="text" name="title" class="form-control"
+                               value="{{ job.title }}" placeholder="Job Title"
+                               {% if job.status == 'rejected' %}disabled{% endif %} required>
+                    </div>
+
+                    <!-- Job Type -->
+                    <div class="col-md-6">
+                        <label class="form-label">Job Type</label>
+                        <select name="job_type" class="form-select" {% if job.status == 'rejected' %}disabled{% endif %}>
+                            <option value="Full-Time" {% if job.job_type == "Full-Time" %}selected{% endif %}>Full-Time</option>
+                            <option value="Part-Time" {% if job.job_type == "Part-Time" %}selected{% endif %}>Part-Time</option>
+                            <option value="Contract" {% if job.job_type == "Contract" %}selected{% endif %}>Contract</option>
+                            <option value="Internship" {% if job.job_type == "Internship" %}selected{% endif %}>Internship</option>
+                        </select>
+                    </div>
+
+                    <!-- Job Description -->
+                    <div class="col-12">
+                        <label class="form-label">Job Description</label>
+                        <textarea name="description" class="form-control" rows="4" placeholder="Job Description"
+                                  {% if job.status == 'rejected' %}disabled{% endif %}>{{ job.description }}</textarea>
+                    </div>
+
+                    <!-- Requirements -->
+                    <div class="col-12">
+                        <label class="form-label">Requirements</label>
+                        <textarea name="requirements" class="form-control" rows="3" placeholder="Requirements"
+                                  {% if job.status == 'rejected' %}disabled{% endif %}>{{ job.requirements }}</textarea>
+                    </div>
+
+                    <!-- Salary -->
+                    <div class="col-md-6">
+                        <label class="form-label">Salary</label>
+                        <input type="number" name="salary" class="form-control"
+                               value="{{ job.salary }}" placeholder="Salary"
+                               {% if job.status == 'rejected' %}disabled{% endif %}>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="col-md-6">
+                        <label class="form-label">Location</label>
+                        <input type="text" name="location" class="form-control"
+                               value="{{ employer.location }}" placeholder="Location"
+                               {% if job.status == 'rejected' %}disabled{% endif %} readonly>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-success shadow-sm"
+                            {% if job.status == 'rejected' %}disabled{% endif %}>
+                        Update Job
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock content %}

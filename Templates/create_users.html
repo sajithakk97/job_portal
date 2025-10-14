@@ -1,0 +1,43 @@
+{% extends 'admin.html' %}
+{% load static %}
+{% block maincontent %}
+<form method="post" action="{% url 'create_users' %}" class="container mt-2 p-4 shadow rounded bg-light">
+    {% csrf_token %}
+
+    <div class="row mb-3">
+        <div class="col-md-6 mb-3 mb-lg-0 ">
+            <input type="text" name="first_name" class="form-control " placeholder="First name">
+        </div>
+        <div class="col-md-6 ">
+            <input type="text" name="last_name" class="form-control" placeholder="Last name">
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <input type="text" name="user_name" class="form-control" placeholder="User name">
+    </div>
+
+    <div class="mb-3">
+        <input type="email" name="email" class="form-control" placeholder="Email">
+    </div>
+
+    <div class="mb-3">
+        <input type="password" name="password1" class="form-control" placeholder="Password" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="role" class="form-label fw-bold">Register as:</label>
+        <select name="role" id="role" class="form-select" required>
+            <option value="">Select Role</option>
+            <option value="seeker">Job Seeker</option>
+            <option value="employer">Employer</option>
+            <option value="admin">Admin</option>
+        </select>
+    </div>
+
+    <div class="d-grid">
+        <button type="submit" class="btn btn-primary">Create User</button>
+    </div>
+</form>
+{% endblock maincontent %}
+

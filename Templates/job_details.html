@@ -1,0 +1,17 @@
+{% extends "admin.html" %}
+{% block maincontent %}
+<div class="container mt-4">
+    <h2 class="mb-3">{{ job.title }}</h2>
+    <p><strong>Employer:</strong> {{ job.employer.company_name }}</p>
+    <p><strong>Location:</strong> {{ job.location }}</p>
+    <p><strong>Job Type:</strong> {{ job.job_type }}</p>
+    <p><strong>Status:</strong> {{ job.status }}</p>
+    <p><strong>Posted Date:</strong> {{ job.posted_date|date:"M d, Y" }}</p>
+    <p><strong>Salary:</strong> {{ job.salary }}</p>
+    <p><strong>Description:</strong> {{ job.description|linebreaks }}</p>
+    <p><strong>Requirements:</strong> {{ job.requirements|linebreaks }}</p>
+    <p><strong>Applications Received:</strong> {{ applications_count }}</p>
+
+    <a href="{% url 'monitor_jobs' %}" class="btn btn-secondary mt-3">Back to Jobs</a>
+</div>
+{% endblock %}

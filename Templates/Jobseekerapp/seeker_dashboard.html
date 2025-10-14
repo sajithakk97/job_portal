@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+  <ul>
+    <li><a href="{% url 'logout' %}">logout</a></li>
+    <li><a href="{% url 'saved_jobs' %}">saved</a></li>
+    <li><a href="{% url 'applied_jobs' %}">applied</a></li>
+    <li><a href="{% url 'profile' %}">profile</a></li>
+  </ul>
+  {% block seekercontent %}
+    <h2>JOBS</h2>
+    <form method="get" action="{% url 'search_jobs' %}">
+        <input type="text" name="title" placeholder="Search by Job Title">
+        <input type="text" name="location" placeholder="Search by Location or job type">
+        <button type="submit">Search</button>
+    </form>
+    {% for job in jobs %}
+    <div class="card" style="width: 18rem;">
+    <div class="card-body">
+        <h5 class="card-title">{{job.title}}</h5>
+        <p class="card-text">{{job.employer.company_name}}</p>
+        <p class="card-text">{{job.location}}</p>
+        <p class="card-text">{{job.salary}}</p>
+        <p class="card-text">{{job.job_type}}</p>
+        <a href="{% url 'apply_job' id=job.id %}" class="btn btn-primary">apply</a>
+        <a href="{% url 'save_jobs' id=job.id %}" class="btn btn-primary">Save</a>
+
+    </div>
+    </div>
+    
+{% endfor %}
+{% endblock seekercontent %}
+  
+</body>
+</html>

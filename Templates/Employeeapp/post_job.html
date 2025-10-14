@@ -1,0 +1,71 @@
+{% extends 'employeeapp/employer_dashboard.html' %}
+{% block content %}
+<div class="container mt-4">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} mt-3 shadow-sm">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Post a New Job</h3>
+        </div>
+        <div class="card-body">
+            <form method="post" action="{% url 'post_job' %}">
+                {% csrf_token %}
+
+                <div class="row g-3">
+                    <!-- Job Title -->
+                    <div class="col-md-6">
+                        <label class="form-label">Job Title <span class="text-danger">*</span></label>
+                        <input type="text" name="title" class="form-control" placeholder="Enter Job Title" required>
+                    </div>
+
+                    <!-- Job Type -->
+                    <div class="col-md-6">
+                        <label class="form-label">Job Type</label>
+                        <select name="job_type" class="form-select">
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Part-Time">Part-Time</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Internship">Internship</option>
+                        </select>
+                    </div>
+
+                    <!-- Job Description -->
+                    <div class="col-12">
+                        <label class="form-label">Job Description</label>
+                        <textarea name="description" class="form-control" rows="4" placeholder="Enter job description"></textarea>
+                    </div>
+
+                    <!-- Requirements -->
+                    <div class="col-12">
+                        <label class="form-label">Requirements</label>
+                        <textarea name="requirements" class="form-control" rows="3" placeholder="Enter job requirements"></textarea>
+                    </div>
+
+                    <!-- Salary -->
+                    <div class="col-md-6">
+                        <label class="form-label">Salary</label>
+                        <input type="number" name="salary" class="form-control" placeholder="Enter salary">
+                    </div>
+
+                    <!-- Location -->
+                    <div class="col-md-6">
+                        <label class="form-label">Location</label>
+                        <input type="text" name="location" class="form-control" value="{{ employer.location }}" placeholder="Enter location">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary w-100 shadow-sm">Post Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock content %}

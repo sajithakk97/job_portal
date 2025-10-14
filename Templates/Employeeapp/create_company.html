@@ -1,0 +1,9 @@
+<form method="post">
+  {% csrf_token %}
+  <input type="text" name="company_name" placeholder="COmpany name"><br>
+  <input type="text" name="industry" placeholder=" industry"><br>
+  <input type="text" name="website"  placeholder="website"><br>
+  <input type="text" name="location"  placeholder="Location"><br>
+  <textarea name="company_description" placeholder="company_description"></textarea><br>
+  <button type="submit">Save</button>
+</form>

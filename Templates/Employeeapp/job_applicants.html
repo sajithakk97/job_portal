@@ -1,0 +1,95 @@
+{% extends 'employeeapp/employer_dashboard.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">Applicants for {{ job.title }}</h2>
+
+    <!-- Search -->
+    <form method="get" class="d-flex mb-3">
+        <input type="text" name="search" value="{{ query }}" class="form-control me-2" placeholder="Search applicant">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    {% if applicants %}
+    <table class="table table-striped shadow-sm">
+        <thead>
+            <tr>
+                <th>Candidate</th>
+                <th>Resume</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applicants %}
+            <tr>
+                <td>{{ app.seeker.user.first_name }} {{ app.seeker.user.last_name }}</td>
+                <td>
+                    {% if app.seeker.resume %}
+                        <a href="{{ app.seeker.resume.url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-file-earmark-text"></i> View
+                        </a>
+                    {% else %}
+                        <span class="text-muted">No Resume</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <span class="badge 
+                        {% if app.status == 'Applied' %} bg-secondary
+                        {% elif app.status == 'Shortlisted' %} bg-info
+                        {% elif app.status == 'Hired' %} bg-success
+                        {% elif app.status == 'Rejected' %} bg-danger
+                        {% endif %}">
+                        {{ app.status }}
+                    </span>
+                </td>
+                <td>
+                    <form method="post" action="{% url 'application_status' id=app.id %}" class="d-flex gap-2">
+                        {% csrf_token %}
+                        {% if app.status == "Applied" %}
+                          <button type="submit" name="status" value="Shortlisted" class="btn btn-sm btn-info">Shortlist</button>
+                          <button type="submit" name="status" value="Rejected" class="btn btn-sm btn-danger">Reject</button>
+                        {% endif %}
+
+                        {% if app.status == "Shortlisted" %}
+                          <button type="submit" name="status" value="Hired" class="btn btn-sm btn-success">Hire</button>
+                          <button type="submit" name="status" value="Rejected" class="btn btn-sm btn-danger">Reject</button>
+                        {% endif %}
+
+                        {% if app.status == "Rejected" %}
+                          <button type="submit" name="status" value="Shortlisted" class="btn btn-sm btn-info">Reconsider</button>
+                        {% endif %}
+
+                        {% if app.status == "Hired" %}
+                          <button type="submit" name="status" value="Shortlisted" class="btn btn-sm btn-info">Shortlist</button>
+                          <button type="submit" name="status" value="Rejected" class="btn btn-sm btn-danger">Reject</button>
+                        {% endif %}
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <nav>
+        <ul class="pagination justify-content-center">
+            {% if applicants.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ applicants.previous_page_number }}&search={{ query }}">Previous</a>
+            </li>
+            {% endif %}
+
+            <li class="page-item disabled"><span class="page-link">Page {{ applicants.number }} of {{ applicants.paginator.num_pages }}</span></li>
+
+            {% if applicants.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ applicants.next_page_number }}&search={{ query }}">Next</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% else %}
+    <div class="alert alert-warning text-center">No applicants yet for this job.</div>
+    {% endif %}
+</div>
+{% endblock %}

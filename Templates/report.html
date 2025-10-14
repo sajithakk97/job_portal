@@ -1,0 +1,389 @@
+{% extends "admin.html" %}
+{% block maincontent %}
+<div class="container mt-4">
+    <h2 class="mb-4">📊 Reports & Analytics</h2>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs" id="reportTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="jobs-tab" data-bs-toggle="tab" data-bs-target="#jobs" type="button">Jobs</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="applications-tab" data-bs-toggle="tab" data-bs-target="#applications" type="button">Applications</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="employers-tab" data-bs-toggle="tab" data-bs-target="#employers" type="button">Employers</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="candidates-tab" data-bs-toggle="tab" data-bs-target="#candidates" type="button">Candidates</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="conversions-tab" data-bs-toggle="tab" data-bs-target="#conversions" type="button">Conversions</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="exports-tab" data-bs-toggle="tab" data-bs-target="#exports" type="button">Exports</button>
+        </li>
+    </ul>
+
+
+    
+
+
+
+
+    <!-- Tab Content -->
+    <div class="tab-content mt-3">
+        
+        <div class="tab-pane fade show active" id="jobs" role="tabpanel">
+    <h4 class="mb-4">Jobs Analytics</h4>
+
+    <div class="container mt-4">
+  <h3 class="mb-4 text-center">Job Posting Analytics</h3>
+
+  <div class="row text-center mb-4">
+    <div class="col-md-2">
+      <div class="card shadow-sm p-3">
+        <h6>Total Jobs</h6>
+        <h3>{{ total_jobs }}</h3>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="card shadow-sm p-3">
+        <h6>Pending Approval</h6>
+        <h3>{{ pending_jobs }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <!-- Jobs per Month -->
+    <div class="col-md-6">
+      <div class="card shadow-sm p-3">
+        <h5>Jobs Per Month</h5>
+        <ul>
+          {% for job in jobs_per_month %}
+          <li>{{ job.month|date:"M Y" }} — {{ job.total }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Top Companies -->
+    
+  </div>
+
+  <!-- Categories -->
+    <div class="col-md-6">
+      <div class="card shadow-sm p-3">
+        <h5>Top Categories</h5>
+        <ul>
+            {% for ind in top_industries %}
+            <li>{{ ind.employer__industry }} — {{ ind.total }}</li>
+            {% endfor %}
+        </ul>
+      </div>
+    </div>
+  
+
+
+  <div class="row mt-4">
+    
+
+    <!-- Weekly Jobs -->
+    <div class="col-md-6">
+      <div class="card shadow-sm p-3">
+        <h5>Jobs Per Week</h5>
+        <ul>
+          {% for job in jobs_per_week %}
+          <li>Week of {{ job.week|date:"M d, Y" }} — {{ job.total }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="row gx-4"> <!-- gx-4 adds horizontal gutter -->
+        <!-- Jobs Created Over Months - Line Graph -->
+        <div class="col-md-6 d-flex">
+            <div class="card shadow-sm p-3 flex-fill">
+                <h5 class="text-center mb-3">Jobs Created Per Month</h5>
+                <canvas id="jobsPerMonthChart" style="height: 300px; width: 100%;"></canvas>
+            </div>
+        </div>
+
+        <!-- Job Status Pie Chart -->
+        <div class="col-md-6 d-flex">
+            <div class="card shadow-sm p-3 flex-fill d-flex flex-column justify-content-center align-items-center">
+                <h5 class="text-center mb-3">Job Status</h5>
+                <canvas id="jobStatusChart" style="height: 300px; width: 100%;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+        
+
+        <!-- Applications Tab -->
+       <div class="tab-pane fade" id="applications" role="tabpanel">
+    <h4 class="mb-4">Applications Analytics</h4>
+
+    <div class="row">
+        <div class="col-md-6">
+            total_applications:{{total_applications}}
+            <div class="card p-3 shadow-sm mb-4">
+        <h5 class="text-center">📈 Average Applications per Job</h5>
+        <p class="text-center display-6 fw-bold text-primary">
+            {{ average_applications }}
+        </p>
+    </div>
+        </div>
+        <div class="col-md-6">
+           
+
+        </div>
+
+    </div>
+    
+
+    <div class="row gx-4"> <!-- horizontal gutter -->
+        <!-- Applications per Job -->
+        <div class="col-md-6 d-flex">
+            <div class="card shadow-sm p-3 flex-fill">
+                <h5 class="text-center mb-3">Applications per Job</h5>
+                <canvas id="applicationsPerJobChart" style="height: 150px; width: 100%;"></canvas>
+            </div>
+        </div>
+
+        <!-- Applications Trend Over Months -->
+        <div class="col-md-6 d-flex">
+            <div class="card shadow-sm p-3 flex-fill">
+                <h5 class="text-center mb-3">Applications Trend (Monthly)</h5>
+                <canvas id="applicationsTrendChart" style="height: 150px; width: 100%;"></canvas>
+            </div>
+        </div>
+    </div>
+     <div class="card p-3 shadow-sm mb-4">
+    <h5 class="text-center mb-3">Applications per Job Category</h5>
+    <canvas id="applicationsPerCategoryChart" style="height: 300px;"></canvas>
+</div>
+</div>
+
+
+
+
+
+
+
+        <!-- Employers Tab -->
+        <div class="tab-pane fade" id="employers" role="tabpanel">
+            <h4>Employer Engagement</h4>
+            <h4>Total Employers:{{total_employers}} </h4>
+            <h4>Total Pending Employers:{{pending_employers}} </h4>
+            <h4>Total active Employers:{{approved_employers}}</h4>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm p-3">
+                    <h5>Top 5 Companies</h5>
+                    <ul>
+                    {% for company in top_companies %}
+                    <li>{{ company.employer__company_name }} — {{ company.total }}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <div class="card shadow-sm p-3 mx-auto" style="max-width: 400px;">
+                <h5 class="text-center mb-3">Employer Status</h5>
+                <canvas id="employerStatusChart" style="height: 300px;"></canvas>
+            </div>
+
+
+
+            <canvas id="activeEmployers"></canvas>
+        </div>
+
+        <!-- Candidates Tab -->
+        <div class="tab-pane fade" id="candidates" role="tabpanel">
+            <h4>Candidate Insights</h4>
+            <canvas id="registrationsOverTime"></canvas>
+        </div>
+
+        <!-- Conversions Tab -->
+        <div class="tab-pane fade" id="conversions" role="tabpanel">
+            <h4>Conversion Funnel</h4>
+            <canvas id="conversionFunnel"></canvas>
+        </div>
+
+        <!-- Exports Tab -->
+        
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+
+
+    // Jobs Created Over Months - Line Chart
+    const ctxJobs = document.getElementById('jobsPerMonthChart').getContext('2d');
+    new Chart(ctxJobs, {
+        type: 'line',
+        data: {
+            labels: {{ jobs_months|safe }},  // e.g. ["Jan","Feb","Mar"]
+            datasets: [{
+                label: 'Jobs Created',
+                data: {{ jobs_counts|safe }}, // e.g. [5, 10, 8]
+                borderColor: 'rgba(54, 162, 235, 1)',
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                fill: true,
+                tension: 0.4,  // smooth curve
+                pointBackgroundColor: 'rgba(54, 162, 235, 1)',
+                pointRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: true, position: 'top' },
+                title: { display: true, text: 'Jobs Created Per Month' }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 }
+                }
+            }
+        }
+    });
+
+    // Example: Job Status Pie
+    new Chart(document.getElementById('jobStatusChart'), {
+        type: 'pie',
+        data: {
+            labels: {{ job_status_labels|safe }},
+            datasets: [{
+                data: {{ job_status_counts|safe }},
+                backgroundColor: ['#28a745', '#ffc107', '#6c757d', '#dc3545']
+            }]
+        }
+    });
+
+// Applications per Job - Bar Chart
+new Chart(document.getElementById('applicationsPerJobChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ applications_per_job_labels|safe }},
+        datasets: [{
+            label: 'Applications per Job',
+            data: {{ applications_per_job_counts|safe }},
+            backgroundColor: 'rgba(54, 162, 235, 0.7)'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: true, position: 'top' },
+            title: { display: true, text: 'Applications per Job' }
+        },
+        scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1 } }
+        }
+    }
+});
+
+// Applications Trend - Line Chart
+new Chart(document.getElementById('applicationsTrendChart'), {
+    type: 'line',
+    data: {
+        labels: {{ applications_trend_labels|safe }},
+        datasets: [{
+            label: 'Applications',
+            data: {{ applications_trend_counts|safe }},
+            borderColor: 'rgba(255, 99, 132, 1)',
+            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 4
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: true, position: 'top' },
+            title: { display: true, text: 'Applications Trend (Monthly)' }
+        },
+        scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1 } }
+        }
+    }
+});
+
+// Applications per Category
+new Chart(document.getElementById('applicationsPerCategoryChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ applications_per_category_labels|safe }},
+        datasets: [{
+            label: 'Applications per Category',
+            data: {{ applications_per_category_counts|safe }},
+            backgroundColor: 'rgba(153, 102, 255, 0.7)',
+            borderColor: 'rgba(153, 102, 255, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false },
+            title: { display: true, text: 'Applications per Job Category' }
+        },
+        scales: {
+            x: { ticks: { autoSkip: false, maxRotation: 45, minRotation: 0 } },
+            y: { beginAtZero: true, ticks: { stepSize: 1 } }
+        }
+    }
+});
+
+
+
+
+// Employer Status Pie Chart
+new Chart(document.getElementById('employerStatusChart'), {
+    type: 'pie',
+    data: {
+        labels: {{ employer_status_labels|safe }},
+        datasets: [{
+            data: {{ employer_status_counts|safe }},
+            backgroundColor: [
+                'rgba(40, 167, 69, 0.8)',  // Green - Approved
+                'rgba(255, 193, 7, 0.8)',  // Yellow - Pending
+            ],
+            borderColor: [
+                'rgba(40, 167, 69, 1)',
+                'rgba(255, 193, 7, 1)',
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            },
+            title: {
+                display: true,
+                text: 'Employer Approval Status'
+            }
+        }
+    }
+});
+
+
+
+</script>
+
+{% endblock %}

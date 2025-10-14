@@ -1,0 +1,24 @@
+<form method="post" action="{% url 'register' %}">
+    {% csrf_token %}
+    
+    {% if msg %}
+    {{msg}}
+    {% endif %}<br><br>
+
+    <input type="text" name="first_name" placeholder="First name">
+    <input type="text" name="last_name" placeholder="Last name" >
+    <input type="text" name="user_name" placeholder="User name">
+    <input type="password" name="password1" placeholder="Password" required>
+    <input type="password" name="password2" placeholder="Confirm Password" required>
+    <input type="email" name="email" placeholder="Email"><br><br>
+    <label class="role-label" for="role">Register as:</label>
+        <select name="role" id="role" required>
+            <option value="">Select Role</option>
+            <option value="seeker">Job Seeker</option>
+            <option value="employer">Employer</option>
+            <option value="admin">Admin</option>
+
+        </select>
+    <button>Register</button>
+    <a href="{% url 'login' %}">already registered</a>
+</form>

@@ -1,0 +1,63 @@
+{% extends "admin.html" %}
+{% block maincontent %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Create New Job</h2>
+
+    <form method="post" class="card p-4 shadow">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Employer</label>
+            <select name="employer" class="form-select" required>
+                <option value="">-- Select Employer --</option>
+                {% for employer in employers %}
+                    <option value="{{ employer.id }}">{{ employer.company_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" name="title" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Requirements</label>
+            <textarea name="requirements" class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Salary</label>
+            <input type="number" name="salary" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Job Type</label>
+            <select name="job_type" class="form-select">
+                {% for choice, label in openings.JOB_TYPE_CHOICES %}
+                <option value="{{ choice }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-select">
+                {% for choice, label in openings.JOB_STATUS_CHOICES %}
+                <option value="{{ choice }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success">Create Job</button>
+            <a href="{% url 'monitor_jobs' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock maincontent %}
