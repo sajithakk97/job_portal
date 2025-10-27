@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <title>Available Job Openings</title>
+    <style>
+        /* Basic CSS for readability - you should replace this with a proper stylesheet */
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; }
+        h1 { color: #333; text-align: center; }
+        .job-list { list-style: none; padding: 0; }
+        .job-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .job-card h2 { color: #0056b3; margin-top: 0; }
+        .job-card p { margin: 5px 0; }
+        .job-meta { font-size: 0.9em; color: #666; }
+        .job-type {
+            display: inline-block;
+            background-color: #e0f7fa;
+            color: #007bb5;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .no-jobs { text-align: center; color: #888; margin-top: 50px; }
+    </style>
+
+
+    <h1>Current Job Openings 💼</h1>
+
+    {% if jobs %}
+        <ul class="job-list">
+            {% for job in jobs %}
+                <li class="job-card">
+                    <h2>{{ job.title }}</h2>
+
+                    <div class="job-meta">
+                        <span class="job-type">{{ job.job_type }}</span>
+                        {% if job.salary %}
+                            | Salary: **${{ job.salary }}**
+                        {% endif %}
+                        | Posted: {{ job.posted_date|date:"F j, Y" }}
+                    </div>
+
+                    <p>
+                        **Description:** {{ job.description|default:"No description provided."|truncatechars:150 }}
+                        <br>
+                        <a href="{% url 'login' %}">View Details &rarr;</a>
+                    </p>
+
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="no-jobs">
+            We currently don't have any active job openings. Please check back later!
+        </p>
+    {% endif %}
+
+{% endblock content %}

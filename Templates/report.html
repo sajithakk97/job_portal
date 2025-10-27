@@ -1,228 +1,187 @@
 {% extends "admin.html" %}
 {% block maincontent %}
 <div class="container mt-4">
-    <h2 class="mb-4">📊 Reports & Analytics</h2>
+  <h2 class="fw-bold mb-4 text-primary">
+    <i class="bi bi-graph-up"></i> Reports & Analytics
+  </h2>
 
-    <!-- Tabs -->
-    <ul class="nav nav-tabs" id="reportTabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="jobs-tab" data-bs-toggle="tab" data-bs-target="#jobs" type="button">Jobs</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="applications-tab" data-bs-toggle="tab" data-bs-target="#applications" type="button">Applications</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="employers-tab" data-bs-toggle="tab" data-bs-target="#employers" type="button">Employers</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="candidates-tab" data-bs-toggle="tab" data-bs-target="#candidates" type="button">Candidates</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="conversions-tab" data-bs-toggle="tab" data-bs-target="#conversions" type="button">Conversions</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="exports-tab" data-bs-toggle="tab" data-bs-target="#exports" type="button">Exports</button>
-        </li>
-    </ul>
+  <!-- Tabs -->
+  <ul class="nav nav-tabs mb-4" id="reportTabs" role="tablist">
+    <li class="nav-item">
+      <button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#jobs">
+        <i class="bi bi-briefcase me-1"></i> Jobs
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#applications">
+        <i class="bi bi-file-earmark-text me-1"></i> Applications
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#employers">
+        <i class="bi bi-building me-1"></i> Employers
+      </button>
+    </li>
+  </ul>
 
+  <!-- Tab Content -->
+  <div class="tab-content">
+    <!-- JOBS TAB -->
+    <div class="tab-pane fade show active" id="jobs">
+      <h4 class="fw-bold mb-4 text-secondary">📈 Jobs Analytics</h4>
 
-    
-
-
-
-
-    <!-- Tab Content -->
-    <div class="tab-content mt-3">
-        
-        <div class="tab-pane fade show active" id="jobs" role="tabpanel">
-    <h4 class="mb-4">Jobs Analytics</h4>
-
-    <div class="container mt-4">
-  <h3 class="mb-4 text-center">Job Posting Analytics</h3>
-
-  <div class="row text-center mb-4">
-    <div class="col-md-2">
-      <div class="card shadow-sm p-3">
-        <h6>Total Jobs</h6>
-        <h3>{{ total_jobs }}</h3>
-      </div>
-    </div>
-    <div class="col-md-2">
-      <div class="card shadow-sm p-3">
-        <h6>Pending Approval</h6>
-        <h3>{{ pending_jobs }}</h3>
-      </div>
-    </div>
-  </div>
-
-  <div class="row mt-4">
-    <!-- Jobs per Month -->
-    <div class="col-md-6">
-      <div class="card shadow-sm p-3">
-        <h5>Jobs Per Month</h5>
-        <ul>
-          {% for job in jobs_per_month %}
-          <li>{{ job.month|date:"M Y" }} — {{ job.total }}</li>
-          {% endfor %}
-        </ul>
-      </div>
-    </div>
-
-    <!-- Top Companies -->
-    
-  </div>
-
-  <!-- Categories -->
-    <div class="col-md-6">
-      <div class="card shadow-sm p-3">
-        <h5>Top Categories</h5>
-        <ul>
-            {% for ind in top_industries %}
-            <li>{{ ind.employer__industry }} — {{ ind.total }}</li>
-            {% endfor %}
-        </ul>
-      </div>
-    </div>
-  
-
-
-  <div class="row mt-4">
-    
-
-    <!-- Weekly Jobs -->
-    <div class="col-md-6">
-      <div class="card shadow-sm p-3">
-        <h5>Jobs Per Week</h5>
-        <ul>
-          {% for job in jobs_per_week %}
-          <li>Week of {{ job.week|date:"M d, Y" }} — {{ job.total }}</li>
-          {% endfor %}
-        </ul>
-      </div>
-    </div>
-  </div>
-</div>
-
-    <div class="row gx-4"> <!-- gx-4 adds horizontal gutter -->
-        <!-- Jobs Created Over Months - Line Graph -->
-        <div class="col-md-6 d-flex">
-            <div class="card shadow-sm p-3 flex-fill">
-                <h5 class="text-center mb-3">Jobs Created Per Month</h5>
-                <canvas id="jobsPerMonthChart" style="height: 300px; width: 100%;"></canvas>
-            </div>
+      <div class="row g-4 mb-4 text-center">
+        <div class="col-md-3">
+          <div class="card border-0 shadow-sm bg-light p-3">
+            <h6 class="text-muted">Total Jobs</h6>
+            <h3 class="text-primary fw-bold">{{ total_jobs }}</h3>
+          </div>
         </div>
-
-        <!-- Job Status Pie Chart -->
-        <div class="col-md-6 d-flex">
-            <div class="card shadow-sm p-3 flex-fill d-flex flex-column justify-content-center align-items-center">
-                <h5 class="text-center mb-3">Job Status</h5>
-                <canvas id="jobStatusChart" style="height: 300px; width: 100%;"></canvas>
-            </div>
+        <div class="col-md-3">
+          <div class="card border-0 shadow-sm bg-light p-3">
+            <h6 class="text-muted">Expired Jobs</h6>
+            <h3 class="text-danger fw-bold">{{ expired_jobs }}</h3>
+          </div>
         </div>
+        <div class="col-md-3">
+          <div class="card border-0 shadow-sm bg-light p-3">
+            <h6 class="text-muted">Rejected Jobs</h6>
+            <h3 class="text-warning fw-bold">{{ rejected_jobs }}</h3>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card border-0 shadow-sm bg-light p-3">
+            <h6 class="text-muted">Pending Jobs</h6>
+            <h3 class="text-info fw-bold">{{ pending_jobs }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card shadow-sm p-3">
+            <h5 class="fw-semibold mb-3">🗓 Jobs Per Month</h5>
+            <canvas id="jobsPerMonthChart"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card shadow-sm p-3">
+            <h5 class="fw-semibold mb-3">📊 Job Status</h5>
+            <canvas id="jobStatusChart"></canvas>
+          </div>
+        </div>
+      </div>
     </div>
-</div>
 
+    <!-- APPLICATIONS TAB -->
+    <div class="tab-pane fade" id="applications">
+      <h4 class="fw-bold mb-4 text-secondary">📨 Applications Analytics</h4>
 
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card shadow-sm p-4 text-center">
+            <h6 class="text-muted">Total Applications</h6>
+            <h3 class="text-primary fw-bold">{{ total_applications }}</h3>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm p-4 text-center">
+            <h6 class="text-muted">Average Applications per Job</h6>
+            <h3 class="text-success fw-bold">{{ average_applications }}</h3>
+          </div>
+        </div>
+      </div>
 
-
-        
-
-        <!-- Applications Tab -->
-       <div class="tab-pane fade" id="applications" role="tabpanel">
-    <h4 class="mb-4">Applications Analytics</h4>
-
-    <div class="row">
+      <div class="row mt-4 g-4">
         <div class="col-md-6">
-            total_applications:{{total_applications}}
-            <div class="card p-3 shadow-sm mb-4">
-        <h5 class="text-center">📈 Average Applications per Job</h5>
-        <p class="text-center display-6 fw-bold text-primary">
-            {{ average_applications }}
-        </p>
-    </div>
+          <div class="card shadow-sm p-3">
+            <h5 class="text-center">Applications per Job</h5>
+            <canvas id="applicationsPerJobChart"></canvas>
+          </div>
         </div>
         <div class="col-md-6">
-           
-
+          <div class="card shadow-sm p-3">
+            <h5 class="text-center">Applications Trend (Monthly)</h5>
+            <canvas id="applicationsTrendChart"></canvas>
+          </div>
         </div>
+      </div>
 
+      <div class="card shadow-sm mt-4 p-3">
+        <h5 class="text-center mb-3">Applications per Category</h5>
+        <canvas id="applicationsPerCategoryChart"></canvas>
+      </div>
     </div>
-    
 
-    <div class="row gx-4"> <!-- horizontal gutter -->
-        <!-- Applications per Job -->
-        <div class="col-md-6 d-flex">
-            <div class="card shadow-sm p-3 flex-fill">
-                <h5 class="text-center mb-3">Applications per Job</h5>
-                <canvas id="applicationsPerJobChart" style="height: 150px; width: 100%;"></canvas>
-            </div>
-        </div>
+    <!-- EMPLOYERS TAB -->
+    <div class="tab-pane fade" id="employers">
+      <h4 class="fw-bold mb-4 text-secondary">🏢 Employer Engagement</h4>
 
-        <!-- Applications Trend Over Months -->
-        <div class="col-md-6 d-flex">
-            <div class="card shadow-sm p-3 flex-fill">
-                <h5 class="text-center mb-3">Applications Trend (Monthly)</h5>
-                <canvas id="applicationsTrendChart" style="height: 150px; width: 100%;"></canvas>
-            </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card shadow-sm p-4 text-center">
+            <h6 class="text-muted">Total Employers</h6>
+            <h3 class="text-primary fw-bold">{{ total_employers }}</h3>
+          </div>
         </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm p-4 text-center">
+            <h6 class="text-muted">Pending Employers</h6>
+            <h3 class="text-warning fw-bold">{{ pending_employers }}</h3>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm p-4 text-center">
+            <h6 class="text-muted">Approved Employers</h6>
+            <h3 class="text-success fw-bold">{{ approved_employers }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-4 g-4">
+        <div class="col-md-6">
+          <div class="card shadow-sm p-3">
+            <h5 class="fw-semibold mb-3">🏆 Top 5 Companies</h5>
+            <ul class="list-group list-group-flush">
+              {% for company in top_companies %}
+              <li class="list-group-item d-flex justify-content-between">
+                {{ company.employer__company_name }}
+                <span class="badge bg-primary rounded-pill">{{ company.total }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card shadow-sm p-3">
+            <h5 class="fw-semibold mb-3 text-center">Employer Status</h5>
+            <canvas id="employerStatusChart" height="300"></canvas>
+          </div>
+        </div>
+      </div>
     </div>
-     <div class="card p-3 shadow-sm mb-4">
-    <h5 class="text-center mb-3">Applications per Job Category</h5>
-    <canvas id="applicationsPerCategoryChart" style="height: 300px;"></canvas>
-</div>
-</div>
-
-
-
-
-
-
-
-        <!-- Employers Tab -->
-        <div class="tab-pane fade" id="employers" role="tabpanel">
-            <h4>Employer Engagement</h4>
-            <h4>Total Employers:{{total_employers}} </h4>
-            <h4>Total Pending Employers:{{pending_employers}} </h4>
-            <h4>Total active Employers:{{approved_employers}}</h4>
-
-            <div class="col-md-6">
-                <div class="card shadow-sm p-3">
-                    <h5>Top 5 Companies</h5>
-                    <ul>
-                    {% for company in top_companies %}
-                    <li>{{ company.employer__company_name }} — {{ company.total }}</li>
-                    {% endfor %}
-                    </ul>
-                </div>
-            </div>
-            <div class="card shadow-sm p-3 mx-auto" style="max-width: 400px;">
-                <h5 class="text-center mb-3">Employer Status</h5>
-                <canvas id="employerStatusChart" style="height: 300px;"></canvas>
-            </div>
-
-
-
-            <canvas id="activeEmployers"></canvas>
-        </div>
-
-        <!-- Candidates Tab -->
-        <div class="tab-pane fade" id="candidates" role="tabpanel">
-            <h4>Candidate Insights</h4>
-            <canvas id="registrationsOverTime"></canvas>
-        </div>
-
-        <!-- Conversions Tab -->
-        <div class="tab-pane fade" id="conversions" role="tabpanel">
-            <h4>Conversion Funnel</h4>
-            <canvas id="conversionFunnel"></canvas>
-        </div>
-
-        <!-- Exports Tab -->
-        
-    </div>
+  </div>
 </div>
 
-<!-- Chart.js -->
+<style>
+  .nav-tabs .nav-link.active {
+    background-color: #0d6efd;
+    color: white !important;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .nav-tabs .nav-link {
+    color: #0d6efd;
+  }
+
+  .card {
+    border-radius: 12px;
+  }
+
+  h4, h5 {
+    font-weight: 600;
+  }
+</style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 
@@ -385,5 +344,4 @@ new Chart(document.getElementById('employerStatusChart'), {
 
 
 </script>
-
 {% endblock %}

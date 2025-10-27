@@ -1,6 +1,5 @@
 from django.urls import path
 from . import views
-
 urlpatterns=[
     path('jobs',views.View_openings,name='jobs'),
     path('jobs/<int:id>/apply',views.ApplyJob,name='apply_job'),

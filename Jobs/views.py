@@ -17,6 +17,11 @@ from django.db.models import Avg
 # Create your views here.
 def Index(request):
     return render(request,'index.html')
+
+def Jobs(request):
+    jobs = Openings.objects.exclude(status__in=['pending', 'rejected']).order_by('-posted_date')
+    return render(request, 'job.html', {'jobs': jobs})
+
 def Register(request):
     if request.method=='POST':
         username=request.POST.get('user_name')
@@ -602,15 +607,17 @@ def Report(request):
     expired_jobs = Openings.objects.filter(status='expired').count()
     rejected_jobs = Openings.objects.filter(status='rejected').count()
     recent_jobs = Openings.objects.select_related('employer').order_by('-posted_date')[:5]
-    recent_applications = Application.objects.select_related('seeker__user', 'job').order_by('-applied_date')[:5]
     
     employer_status=(Employer.objects.values('approved').annotate(count=Count('id')))
     employer_status_labels=[a['approved']for a in employer_status]
     employer_status_counts=[a['count'] for a in employer_status]
 
-
     return render(request, "report.html", {
         "total_jobs": total_jobs,
+        'active_jobs':active_jobs,
+        'expired_jobs':expired_jobs,
+        'rejected_jobs':rejected_jobs,
+        'recent_jobs':recent_jobs,
         "top_companies": top_companies,
         "top_industries": top_industries,
         "pending_jobs": pending_jobs,

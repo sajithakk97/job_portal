@@ -1,24 +1,116 @@
-<form method="post" action="{% url 'register' %}">
-    {% csrf_token %}
-    
-    {% if msg %}
-    {{msg}}
-    {% endif %}<br><br>
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | CareerBridge</title>
 
-    <input type="text" name="first_name" placeholder="First name">
-    <input type="text" name="last_name" placeholder="Last name" >
-    <input type="text" name="user_name" placeholder="User name">
-    <input type="password" name="password1" placeholder="Password" required>
-    <input type="password" name="password2" placeholder="Confirm Password" required>
-    <input type="email" name="email" placeholder="Email"><br><br>
-    <label class="role-label" for="role">Register as:</label>
-        <select name="role" id="role" required>
-            <option value="">Select Role</option>
-            <option value="seeker">Job Seeker</option>
-            <option value="employer">Employer</option>
-            <option value="admin">Admin</option>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-        </select>
-    <button>Register</button>
-    <a href="{% url 'login' %}">already registered</a>
-</form>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .register-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .register-container h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 700;
+      color: #007bff;
+    }
+
+    .form-control, .form-select {
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .btn-register {
+      border-radius: 10px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-register:hover {
+      background-color: #0056b3;
+    }
+
+    .register-footer {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .register-footer a {
+      text-decoration: none;
+      color: #007bff;
+    }
+
+    .register-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .alert {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-container">
+    <h2>Create an Account</h2>
+
+    <form method="post" action="{% url 'register' %}">
+      {% csrf_token %}
+
+      {% if msg %}
+        <div class="alert alert-info">{{ msg }}</div>
+      {% endif %}
+      <input type="text" name="user_name" class="form-control" placeholder="Username" required>
+      <input type="text" name="first_name" class="form-control" placeholder="First name" required>
+      <input type="text" name="last_name" class="form-control" placeholder="Last name" required>
+      <input type="email" name="email" class="form-control" placeholder="Email" required>
+      <input type="password" name="password1" class="form-control" placeholder="Password" required>
+      <input type="password" name="password2" class="form-control" placeholder="Confirm Password" required>
+
+      <label for="role" class="form-label mt-2">Register as:</label>
+      <select name="role" id="role" class="form-select" required>
+        <option value="">Select Role</option>
+        <option value="seeker">Job Seeker</option>
+        <option value="employer">Employer</option>
+        {% if user.is_authenticated and user.is_staff %}
+          <option value="admin">Admin</option>
+        {% endif %}
+      </select>
+
+      <button type="submit" class="btn btn-primary w-100 mt-3 btn-register">Register</button>
+
+      <div class="register-footer">
+        <p class="mt-3 mb-0">
+          Already registered?
+          <a href="{% url 'login' %}">Login here</a>
+        </p>
+      </div>
+    </form>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
