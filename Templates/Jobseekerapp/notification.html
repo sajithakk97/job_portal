@@ -1,0 +1,35 @@
+{% extends 'Jobseekerapp/jobs.html' %}
+{% block seekercontent %}
+<div class="content">
+
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-header bg-primary text-white rounded-top-4">
+            <h4 class="mb-0"><i class="bi bi-bell-fill me-2"></i>Notifications</h4>
+        </div>
+
+        <div class="card-body">
+            {% if msgs %}
+                <ul class="list-group list-group-flush">
+                    {% for i in msgs %}
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <div>
+                                <h5 class="fw-bold mb-1 text-primary">{{ i.employer.company_name }}</h5>
+                                <p class="mb-0 text-muted"><b>{{ i.title }}</b></p>
+                                <p class="mb-0 text-muted">{{ i.content }}</p>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-inbox fs-1"></i>
+                    <p class="mt-3 mb-0 fs-5">No messages to display</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+  </div>
+
+</div>
+{% endblock seekercontent %}

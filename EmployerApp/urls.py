@@ -11,5 +11,7 @@ urlpatterns=[
     path('application_status/<int:id>',views.UpdateApplicationStatus,name='application_status'),
     path('search_candidate',views.SearchCandidate,name='search_candidate'),
     path("job/<int:job_id>/applicants/", views.JobApplicants, name="job_applicants"),
+    path("notification", views.Send_Message, name="notification"),
+
 
 ]

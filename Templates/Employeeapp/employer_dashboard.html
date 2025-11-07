@@ -63,6 +63,21 @@
       padding: 30px;
       transition: all 0.3s ease;
     }
+    .chat-icon a {
+      color: #665ff4;
+      font-size: 1.5rem;
+      position: relative;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .chat-icon a:hover {
+      color: #281ee1; 
+      transform: scale(1.2);
+    }
+
+    .chat-icon i {
+      vertical-align: middle;
+    }
 
     
 
@@ -98,7 +113,9 @@
             <button class="btn btn-light text-info" type="submit"><i class="bi bi-search"></i></button>
         </form>
 
-        <!-- Right Side: Hi Username + Post Job -->
+        <div class="chat-icon me-3">
+          <a href="{% url 'notification'%}"><i class="bi bi-chat-left-text"></i></a>
+        </div>
         <div class="d-flex align-items-center gap-3">
             <!-- Greeting -->
             <span class="text-white fw-semibold">Hi, {{ request.user.username|default:"Employer" }}</span>

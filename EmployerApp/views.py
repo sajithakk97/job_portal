@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect,get_object_or_404
-from Jobs.models import User,Employer,Openings,Application,JobSeeker
+from Jobs.models import User,Employer,Openings,Application,JobSeeker,Notifications
 from django.core.paginator import Paginator
 from Jobs.views import role_required
 from django.contrib import messages
@@ -194,7 +194,43 @@ def ViewPostedJobs(request):
     ).order_by('sort_order', '-posted_date')
     return render(request, "employeeapp/jobs_list.html", {"jobs": jobs})
 
+@role_required('employer')
+def Send_Message(request):
+    employer = get_object_or_404(Employer, user=request.user)
+    if request.method == "POST":
+        username = request.POST.get('username')
+        title = request.POST.get('title')
+        content = request.POST.get('content')
 
+        
+        try:
+            user = User.objects.get(username=username)
+            if user.role != 'seeker':
+                messages.error(request, 'User exists but is not a Job Seeker')
+                return render(request, 'employeeapp/notification.html')
+            
+            job_seeker = JobSeeker.objects.get(user=user)
+            data = Notifications.objects.create(
+                user=job_seeker, 
+                title=title,
+                content=content,
+                employer=employer
+            )
+            data.save()
+            messages.success(request, 'Notification sent successfully!')
+            return redirect('employer_dashboard')
+            
+        except User.DoesNotExist:
+            messages.error(request, 'Username does not exist')
+            return render(request, 'employeeapp/notification.html')
+        except JobSeeker.DoesNotExist:
+            messages.error(request, 'Job Seeker profile not found for this user')
+            return render(request, 'employeeapp/notification.html')
+        except Exception as e:
+            messages.error(request, f'Error: {str(e)}')
+            return render(request, 'employeeapp/notification.html')
+
+    return render(request, 'employeeapp/notification.html')
 
 @role_required('employer')
 def EditJob(request, id):

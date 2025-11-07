@@ -1,6 +1,6 @@
 from django.shortcuts import render,get_object_or_404,redirect
 from django.http import HttpResponse
-from Jobs.models import User,Openings,JobSeeker,Application,SavedJobs
+from Jobs.models import User,Openings,JobSeeker,Application,SavedJobs,Notifications
 from django.contrib.auth.decorators import login_required
 from Jobs.views import role_required
 from django.contrib import messages
@@ -116,7 +116,10 @@ def AppliedJobs(request):
     jobs=Application.objects.filter(seeker=seeker).order_by('-applied_date')
     return render(request,'Jobseekerapp/applied_jobs.html',{'jobs':jobs})
    
-
+def Recieve_Notifications(request):
+    seeker=get_object_or_404(JobSeeker,user=request.user)
+    msgs=Notifications.objects.filter(user=seeker)
+    return render(request,'Jobseekerapp/notification.html',{'msgs':msgs})
 
 
 

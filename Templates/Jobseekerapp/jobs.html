@@ -40,7 +40,7 @@ body { background: linear-gradient(to right,#e3f2fd,#f1f8e9); font-family:'Poppi
              style="width:550px;height:45px;" placeholder="Search for jobs, companies, or locations..." value="{{ title_query }}">
       <button type="submit" class="btn btn-primary px-4 rounded-pill shadow-sm" style="height:45px;">Search</button>
     </form>
-    <i class="bi bi-bell fs-4 text-primary"></i>
+    <a href="{% url 'receive_notifications' %}"><i class="bi bi-bell fs-4 text-primary"></i></a>
     <div class="d-flex align-items-center">
       {% if request.user.jobseeker.photo %}
         <a href="{% url 'profile' %}"><img src="{{ request.user.jobseeker.photo.url }}" class="rounded-circle me-2" width="40" height="40"></a>

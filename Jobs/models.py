@@ -117,3 +117,12 @@ class SearchHistory(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.keyword}"
+    
+class Notifications(models.Model):
+    user=models.ForeignKey(JobSeeker,on_delete=models.CASCADE)
+    title=models.TextField()
+    content=models.TextField()
+    employer=models.ForeignKey(Employer,on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f"{self.title} for {self.user.user.username}"
